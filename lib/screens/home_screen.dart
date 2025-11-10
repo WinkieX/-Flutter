@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'details_screen.dart'; // импорт второго экрана
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,6 +25,16 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             const Text('Вы нажали кнопку столько раз:'),
             Text('$_counter', style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: 20), // отступ
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const DetailsScreen()),
+                );
+              },
+              child: const Text('Перейти на экран деталей'),
+            ),
           ],
         ),
       ),
